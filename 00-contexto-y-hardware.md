@@ -17,8 +17,16 @@ directamente, que es la regla de oro del repo.
 | GPU NVIDIA | GTX 1060 Mobile (GP106M), **duerme en reposo** | **RTX 5070 Ti** (GB203), siempre `active` (mueve las pantallas) |
 | Dirección PCI de la NVIDIA | `0000:01:00.0` | `0000:01:00.0` (coincide, pero **no se asume**: se resuelve con `lspci`) |
 | Batería | sí | **no** — en `power_supply` solo `hidpp_battery_0` (ratón Logitech, `scope=Device`) |
-| Pantallas | `eDP-1` | `DP-1` 2560x1440@240 (x=2560) y `DP-2` 2560x1440@144 (x=0) |
+| Pantallas | `eDP-1` | `DP-1` 2560x1440@**300** (x=2560) y `DP-2` 2560x1440@144 (x=0) |
 | Hyprland | 0.55.4 | 0.56.0 |
+
+**La DP-1 (KTC H27E6) va a 300 Hz a propósito (2026-12-12).** El panel tiene un fallo: con un
+refresco más bajo salen rayas horizontales en el tercio inferior; a 300 Hz desaparecen. El modo está
+en `~/.config/hypr/monitors.lua`, que **no es del overlay** (lo genera nwg-displays y es de cada
+equipo): si nwg-displays lo vuelve a guardar, hay que comprobar que sigue en `2560x1440@300.0`. A
+300 Hz se supera lo que HBR3 lleva sin comprimir (probablemente va con DSC); si vuelven las caídas
+del enlace, sospechar del refresco, pero bajarlo trae de vuelta las rayas. El monitor anuncia
+también 320 Hz.
 
 **La base de ML4W es idéntica en los dos** (comprobado con `diff` sobre los 5 ficheros que
 vigila `check.sh`): cero deriva, el overlay entra limpio en ambos.

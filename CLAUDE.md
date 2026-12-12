@@ -75,7 +75,7 @@ themes moves everything), `<variation>/style.css` (look), `<variation>/config.sh
   written against.
 - **Sobremesa (desktop)**, hostname `cachyos-equipaso` — **AMD Ryzen 7 9800X3D** (has an
   integrated Radeon iGPU, `amdgpu`) + **NVIDIA RTX 5070 Ti** (Blackwell, open kernel module
-  driver `610.x`). The **monitors hang off the NVIDIA** (card1: DP-1 240Hz + DP-2); the AMD
+  driver `610.x`). The **monitors hang off the NVIDIA** (card1: DP-1 **300Hz on purpose** — the KTC panel shows horizontal stripes at lower refresh rates; mode lives in the non-overlay `monitors.lua`, see `00-contexto-y-hardware.md` — + DP-2); the AMD
   iGPU has nothing plugged in, so `amdgpu ... Cannot find any crtc or sizes` in the journal
   is **benign noise**. The **black screen after the monitors slept is three distinct failures with
   the same symptom** — don't conflate them; `coredumpctl list` separates the first from the other
