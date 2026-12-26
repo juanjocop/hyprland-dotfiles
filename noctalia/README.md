@@ -49,7 +49,9 @@ animaciones (`SUPER+SHIFT+A`), flotar todo (`SUPER+SHIFT+T`) y cerrar todas las 
   ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
 - **`hyprsunset.service` se para al entrar**, no se deshabilita: al volver a ML4W arranca solo.
 - **El cava de fondo usa la paleta de ML4W**, así que puede no casar con la de Noctalia.
-- **GPU en batería, sin medir:** Noctalia lee la GTX 1060 por NVML sin mirar si está dormida.
+- **Leer la temperatura de la GTX 1060 no la mantiene despierta: nunca se duerme.** El driver tiene
+  el apagado en caliente desactivado (`Runtime D3 status: Disabled by default` en
+  `/proc/driver/nvidia/gpus/*/power`, medido el 2026-12-27).
 
 ## Quitarlo
 
