@@ -1,0 +1,7 @@
+# Navegador para lo que mira $BROWSER en vez de las asociaciones XDG (gh, Python, scripts...).
+# uwsm carga env.d/* DESPUÉS de ~/.config/uwsm/env, que trae `BROWSER=firefox`, así que esto gana
+# sin tocar ese fichero (lleva cursor y tema Qt, que pueden variar por equipo).
+# Ruta absoluta: no depende de que el PATH ya incluya los exports de flatpak.
+if [ -x /var/lib/flatpak/exports/bin/app.zen_browser.zen ]; then
+    export BROWSER=/var/lib/flatpak/exports/bin/app.zen_browser.zen
+fi

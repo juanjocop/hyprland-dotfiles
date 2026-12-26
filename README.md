@@ -78,6 +78,7 @@ selector— y poner vídeos en la carpeta si se quiere el fondo de vídeo.
 | **Encendido robusto al reanudar** | Evita la pantalla en negro tras suspender: espera a que la sesión esté activa y **cicla** el DPMS con reintentos | `overlay/ml4w-juanjo/scripts/despertar-pantallas.sh` + `overlay/hypr/hypridle.conf` |
 | **Control de inactividad** | Botón 󰅶 desplegable en la barra: desactiva por separado el **bloqueo**, el **apagado de pantallas** y la **suspensión** (para dejar algo trabajando solo). Incluye el **vigilante** que reapaga la DP-1 cuando se enciende sola, y **SUPER+SHIFT+D** para despertar las pantallas a ciegas | `overlay/ml4w-juanjo/scripts/idle-guard.sh` + `overlay/hypr/hypridle.conf` + `overlay/hypr/custom.lua` |
 | **Salida de audio fija al monitor con altavoces** (sobremesa) | Ancla la tarjeta HDMI de la NVIDIA en el conector del **ASUS MG278 (DP-2)**; sin esto WirePlumber se iba solo al **DP-1**, que es mudo | `overlay/wireplumber/wireplumber.conf.d/51-salida-hdmi-dp2.conf` |
+| **Navegador por defecto: Zen** | Lo instala desde Flathub si falta y alinea los tres sitios donde se elige navegador | `overlay/uwsm/env.d/50-navegador` + `aplicar.sh` §8e |
 
 ---
 
@@ -831,6 +832,23 @@ puede releer ya cifrado (`[oauth] no persisted token cache found`). A partir de 
 
 ---
 
+## Los enlaces se abrían a veces en Firefox
+
+El navegador por defecto se decide en **tres sitios independientes**, y cada app mira el suyo:
+
+| Sitio | Quién lo usa |
+|---|---|
+| Asociaciones XDG (`~/.config/mimeapps.list`) | la mayoría de apps gráficas |
+| `$BROWSER` | programas de terminal y scripts (`gh`, Python...) |
+| `~/.config/ml4w/settings/browser.sh` | SUPER+B y el botón de waybar |
+
+`~/.config/uwsm/env` traía `BROWSER=firefox`, y las asociaciones XDG no estaban fijadas: Zen salía
+por orden de búsqueda, no por elección. `aplicar.sh` §8e instala Zen si falta y fija los tres;
+`check.sh` §6j los vigila. `$BROWSER` va en `uwsm/env.d/`, que uwsm carga después de `env`, para no
+versionar ese fichero entero (lleva cursor y tema Qt). **Solo cambia al volver a iniciar sesión.**
+
+---
+
 ## Estructura del repo
 
 ```
@@ -854,6 +872,7 @@ overlay/                     ← fuente de verdad: solo lo que personalizamos
   ml4w/scripts/ml4w-wallpaper          parche: matugen en oscuro aunque el flag diga `true`
   wireplumber/wireplumber.conf.d/    regla que fija la salida HDMI al monitor con altavoces
   xdg-desktop-portal/hyprland-portals.conf  portal Secret → kwallet (cifrado de cookies)
+  uwsm/env.d/50-navegador            $BROWSER = Zen
 baseline/                    ← copia "virgen" de la base de ML4W (para detectar deriva)
 aplicar.sh · check.sh · capturar-baseline.sh
 00-…03-*.md · CLAUDE.md      ← contexto, decisiones y notas de diseño

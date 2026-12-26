@@ -200,6 +200,35 @@ if [[ -f "$sys_desktop" ]]; then
   fi
 fi
 
+# 8e. Navegador por defecto: Zen (Flatpak), instalándolo si falta. El navegador se decide en TRES
+#     sitios independientes y hay que alinearlos todos, o los enlaces se abren en uno u otro según
+#     la app: las asociaciones XDG, $BROWSER (uwsm) y el ajuste de ML4W (SUPER+B y waybar).
+#     Nada de esto es fatal: sin red o sin permisos se avisa y el resto del overlay sigue.
+ZEN="app.zen_browser.zen"
+if ! flatpak info --system "$ZEN" >/dev/null 2>&1; then
+  if command -v flatpak >/dev/null; then
+    echo "→  Instalando Zen desde Flathub (puede pedir contraseña)..."
+    { flatpak remote-add --system --if-not-exists flathub \
+        https://dl.flathub.org/repo/flathub.flatpakrepo \
+      && flatpak install --system -y flathub "$ZEN"; } \
+      || echo "⚠  no se pudo instalar Zen  → flatpak install flathub $ZEN y repetir ./aplicar.sh"
+  else
+    echo "⚠  flatpak NO instalado  → sudo pacman -S flatpak y repetir ./aplicar.sh (instalará Zen)"
+  fi
+fi
+mkdir -p "$DEST/uwsm/env.d"
+if ! cmp -s "$ROOT/overlay/uwsm/env.d/50-navegador" "$DEST/uwsm/env.d/50-navegador"; then
+  cp -f "$ROOT/overlay/uwsm/env.d/50-navegador" "$DEST/uwsm/env.d/50-navegador"
+  echo "ℹ  \$BROWSER cambia al iniciar sesión  → cerrar sesión y volver a entrar"
+fi
+# Solo si Zen está de verdad: no dejar los enlaces apuntando a un navegador inexistente.
+if flatpak info --system "$ZEN" >/dev/null 2>&1; then
+  # xdg-mime y no `xdg-settings set`, que puede negarse a cambiarlo si $BROWSER está definida.
+  xdg-mime default "$ZEN.desktop" x-scheme-handler/http x-scheme-handler/https \
+                                  text/html application/xhtml+xml || true
+  echo "$ZEN" > "$DEST/ml4w/settings/browser.sh"
+fi
+
 # 9. Recargar Hyprland para que entren custom.lua (los binds de cava) y las variantes de
 #    decoración. Imprescindible en un equipo NUEVO: allí custom.lua no existía, y ML4W solo hace
 #    require("custom") si el fichero está — sin recarga los binds no se registran (verificado).

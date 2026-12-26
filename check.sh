@@ -33,6 +33,7 @@ OURS=(
   hypr/custom.lua
   wireplumber/wireplumber.conf.d/51-salida-hdmi-dp2.conf
   xdg-desktop-portal/hyprland-portals.conf
+  uwsm/env.d/50-navegador
 )
 for f in "${OURS[@]}"; do
   over="$ROOT/overlay/$f"; live="$LIVE/$f"
@@ -206,6 +207,27 @@ if [[ -f /usr/share/applications/com.anthropic.Claude.desktop ]]; then
          | grep -q 'isEncryptionAvailable=false'; then
       echo "⚠  último arranque de Claude Desktop sin cifrado (backend basic_text)  → cerrarla y reabrirla desde el lanzador tras ./aplicar.sh"; status=1
     fi
+  fi
+fi
+
+# 6j. Navegador por defecto (Zen). Se decide en tres sitios: $BROWSER (el fichero de uwsm ya se
+#     comprueba en el bloque 1), las asociaciones XDG y el ajuste de ML4W.
+zen="app.zen_browser.zen"
+if ! flatpak info --system "$zen" >/dev/null 2>&1; then
+  echo "⚠  Zen NO instalado  → ./aplicar.sh"; status=1
+else
+  for m in x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml; do
+    # Se mira el fichero y no `xdg-mime query`: sin asociación explícita este devuelve el primero
+    # que encuentra, que puede ser Zen por casualidad.
+    if ! grep -qxF "$m=$zen.desktop" "$LIVE/mimeapps.list" 2>/dev/null; then
+      echo "⚠  $m no está asociado a Zen  → ./aplicar.sh"; status=1
+    fi
+  done
+  if ! grep -qx "$zen" "$LIVE/ml4w/settings/browser.sh" 2>/dev/null; then
+    echo "⚠  el navegador de ML4W (SUPER+B) no es Zen  → ./aplicar.sh"; status=1
+  fi
+  if [[ "${BROWSER:-}" != *"$zen" ]]; then
+    echo "ℹ  \$BROWSER='${BROWSER:-}' en esta sesión  → cerrar sesión y volver a entrar"
   fi
 fi
 
