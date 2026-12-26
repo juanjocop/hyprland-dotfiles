@@ -877,6 +877,7 @@ overlay/                     ← fuente de verdad: solo lo que personalizamos
   uwsm/env.d/50-navegador            $BROWSER = Zen
 baseline/                    ← copia "virgen" de la base de ML4W (para detectar deriva)
 aplicar.sh · check.sh · capturar-baseline.sh · llavero.sh
+.claude/skills/cerrar-sesion/ ← skill de Claude Code para cerrar una sesión de trabajo
 00-…03-*.md · CLAUDE.md      ← contexto, decisiones y notas de diseño
 ```
 

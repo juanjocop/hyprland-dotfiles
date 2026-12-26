@@ -33,3 +33,6 @@ credentials*
 *.bak
 *.orig
 .DS_Store
+
+# Ajustes locales de Claude Code (permisos de cada equipo). Las skills de .claude/ sí se versionan.
+.claude/settings.local.json
