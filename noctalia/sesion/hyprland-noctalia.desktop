@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Hyprland + Noctalia
+Comment=Hyprland con configuración propia y Noctalia (prueba)
+Exec=/usr/local/bin/hyprland-noctalia
+TryExec=/usr/local/bin/hyprland-noctalia
+DesktopNames=Hyprland
+Type=Application

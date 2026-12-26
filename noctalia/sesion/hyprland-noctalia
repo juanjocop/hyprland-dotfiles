@@ -1,0 +1,4 @@
+#!/bin/sh
+# DesktopNames sigue siendo Hyprland: portales y llavero se eligen por ese nombre.
+exec uwsm start -F -e -D Hyprland -N "Hyprland + Noctalia" -- \
+    /usr/bin/start-hyprland -- -c "$HOME/.config/hypr-noctalia/hyprland.lua"

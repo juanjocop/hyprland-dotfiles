@@ -1,0 +1,115 @@
+# Lo funcional de Noctalia, igual en todos los aspectos. Lo visual va en aspectos/*.toml.
+# Lo que se cambie desde Ajustes se guarda en ~/.local/state/noctalia-juanjo y GANA a esto.
+
+[shell]
+lang = "es"
+telemetry_enabled = false
+setup_wizard_enabled = false
+polkit_agent = true
+
+[theme]
+mode = "dark"
+# dconf es común a todas las sesiones: que la prueba no cambie el claro/oscuro de ML4W.
+sync_color_scheme = false
+
+# Sin plantillas de serie: kitty, gtk y btop son symlinks al árbol de ML4W y escribiría allí.
+[theme.templates]
+builtin_ids = []
+community_ids = []
+
+[theme.templates.user.hyprland]
+input_path = "plantillas/colores.lua"
+output_path = "~/.config/hypr-noctalia/colores.lua"
+post_hook = "hyprctl reload"
+
+[wallpaper]
+directory = "~/.config/ml4w/wallpapers"
+
+[wallpaper.default]
+path = "~/.config/ml4w/wallpapers/default.jpg"
+
+# Mismo horario que overlay/hypr/hyprsunset.conf
+[location]
+auto_locate = false
+custom_schedule = true
+sunset = "21:00"
+sunrise = "07:00"
+
+[nightlight]
+enabled = true
+temperature_day = 6500
+temperature_night = 4000
+
+# Mismos tiempos que overlay/hypr/hypridle.conf
+[idle]
+behavior_order = ["atenuar", "lock", "screen-off", "suspend"]
+
+[idle.behavior.atenuar]
+timeout = 480
+action = "command"
+command = "brightnessctl -s set 10"
+resume_command = "brightnessctl -r"
+
+[idle.behavior.lock]
+timeout = 600
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 660
+action = "screen_off"
+enabled = true
+
+[idle.behavior.suspend]
+timeout = 1800
+action = "lock_and_suspend"
+enabled = true
+
+[system.monitor]
+gpu_poll_seconds = 5.0
+
+[plugins]
+enabled = ["noctalia/mpvpaper"]
+auto_update = "none"
+
+[plugin_settings."noctalia/mpvpaper"]
+video_directory = "~/Vídeos/Hidamari"
+mute = true
+hardware_decode = true
+auto_pause = "full"
+
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+start = ["launcher", "workspaces", "active_window"]
+center = ["clock"]
+end = ["media", "cpu_temp", "gpu_temp", "ram", "tray", "video", "nightlight", "caffeine", "network", "bluetooth", "volume", "battery", "notifications", "session"]
+
+[widget.clock]
+format = "{:%H:%M  %a %d}"
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.cpu_temp]
+type = "sysmon"
+stat = "cpu_temp"
+glyph = "cpu-2"
+visualization = "none"
+
+[widget.gpu_temp]
+type = "sysmon"
+stat = "gpu_temp"
+glyph = "gpu-usage"
+visualization = "none"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+glyph = "memory"
+visualization = "none"
+
+[widget.video]
+type = "noctalia/mpvpaper:mpvpaper"

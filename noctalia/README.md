@@ -1,0 +1,59 @@
+# Sesión de prueba: Hyprland + Noctalia
+
+Hyprland con configuración propia y [Noctalia](https://docs.noctalia.dev) 5.8 como barra, lanzador,
+notificaciones, bloqueo e inactividad. Convive con ML4W sin compartir ficheros: es una entrada más
+en el login. En prueba en el **portátil** desde el 2026-12-26; el sobremesa, solo si convence.
+
+## Uso
+
+```bash
+noctalia/aplicar.sh            # despliega en ~/.config/hypr-noctalia y ~/.config/noctalia-juanjo
+noctalia/aplicar.sh --check    # compara repo ↔ vivo
+noctalia/probar.sh             # la abre en una ventana, sin cerrar la sesión actual
+```
+
+Entrada de login (una vez, pide contraseña), desde la raíz del repo:
+
+```bash
+sudo install -Dm755 noctalia/sesion/hyprland-noctalia /usr/local/bin/hyprland-noctalia
+sudo install -Dm644 noctalia/sesion/hyprland-noctalia.desktop /usr/local/share/wayland-sessions/hyprland-noctalia.desktop
+```
+
+> `probar.sh` no recibe teclado ni ratón si no lo miras, así que a los 30 min **suspendería el equipo
+> de verdad**. Activa la cafeína dentro si lo vas a dejar abierto.
+
+## Aspectos
+
+`SUPER+CTRL+T` cambia de aspecto en caliente (Hyprland y Noctalia a la vez):
+
+| Aspecto | Qué es |
+|---|---|
+| `noctalia` | Barra y paleta de serie, y los ajustes de Hyprland de su documentación |
+| `juanjo` | Lo que usamos sobre ML4W: barra flotante en cápsulas, huecos 10/20, sin desenfoque |
+| `propuesta` | Barra pegada al borde, huecos 4/8, desenfoque tras la terminal, inactivas atenuadas |
+
+## Atajos
+
+Los de ML4W, en `hypr/atajos.lua`; `SUPER+CTRL+K` los lista. Cambian respecto a ML4W:
+`SUPER+SPACE` abre el lanzador, `SUPER+coma` los ajustes y `SUPER+ALT+W` el fondo de vídeo.
+
+Sin equivalente por ahora: extraer texto (`SUPER+ALT+A`), modo juego (`SUPER+ALT+G`), quitar
+animaciones (`SUPER+SHIFT+A`), flotar todo (`SUPER+SHIFT+T`) y cerrar todas las instancias
+(`SUPER+SHIFT+Q`).
+
+## Lo que no es evidente
+
+- **Los Ajustes de Noctalia ganan al repo.** Se guardan en
+  `~/.local/state/noctalia-juanjo/noctalia/settings.toml`. Si algo del repo no hace efecto, está ahí.
+- **Las plantillas de color van apagadas a propósito.** kitty, gtk y btop son symlinks al árbol de
+  ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
+- **`hyprsunset.service` se para al entrar**, no se deshabilita: al volver a ML4W arranca solo.
+- **El cava de fondo usa la paleta de ML4W**, así que puede no casar con la de Noctalia.
+- **GPU en batería, sin medir:** Noctalia lee la GTX 1060 por NVML sin mirar si está dormida.
+
+## Quitarlo
+
+```bash
+sudo rm /usr/local/bin/hyprland-noctalia /usr/local/share/wayland-sessions/hyprland-noctalia.desktop
+rm -r ~/.config/hypr-noctalia ~/.config/noctalia-juanjo ~/.local/state/noctalia-juanjo
+```

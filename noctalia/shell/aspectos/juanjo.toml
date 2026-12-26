@@ -1,0 +1,18 @@
+# Lo más parecido a nuestra Waybar: barra flotante transparente con los módulos en cápsulas.
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+[bar.default]
+thickness = 40
+margin_edge = 10
+margin_ends = 20
+background_opacity = 0.0
+shadow = false
+capsule = true
+capsule_fill = "surface"
+capsule_opacity = 0.8
+capsule_radius = 12.0
+capsule_border = "primary"
+capsule_border_width = 1.0
+capsule_thickness = 0.9

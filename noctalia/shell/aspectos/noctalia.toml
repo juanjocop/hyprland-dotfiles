@@ -1,0 +1,4 @@
+# Noctalia tal como viene: su paleta y su barra por defecto, sin fijar nada.
+[theme]
+source = "builtin"
+builtin = "Noctalia"
