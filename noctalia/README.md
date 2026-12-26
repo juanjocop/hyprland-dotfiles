@@ -28,6 +28,7 @@ sudo install -Dm644 noctalia/sesion/hyprland-noctalia.desktop /usr/local/share/w
 
 | Aspecto | Qué es |
 |---|---|
+| `islas` | Evolución de `juanjo`: cápsulas agrupadas por función, acento en los iconos y desenfoque |
 | `noctalia` | Barra y paleta de serie, y los ajustes de Hyprland de su documentación |
 | `juanjo` | Lo que usamos sobre ML4W: barra flotante en cápsulas, huecos 10/20, sin desenfoque |
 | `propuesta` | Barra pegada al borde, huecos 4/8, desenfoque tras la terminal, inactivas atenuadas |

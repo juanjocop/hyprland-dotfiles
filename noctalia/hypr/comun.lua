@@ -13,3 +13,8 @@ hl.config({
         allow_session_lock_restore = true,
     },
 })
+
+-- Del 1 al 5 siempre a la vista en la barra, como en nuestra Waybar.
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end

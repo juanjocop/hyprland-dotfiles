@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# aspecto.sh [noctalia|juanjo|propuesta|siguiente] — cambia el aspecto de Hyprland y de Noctalia a
+# aspecto.sh [islas|juanjo|propuesta|noctalia|siguiente] — cambia el aspecto de Hyprland y de Noctalia a
 # la vez y en caliente. Sin argumento, dice cuál está puesto.
 set -euo pipefail
 CONF="${NOCTALIA_CONFIG_HOME:-$HOME/.config/noctalia-juanjo}/noctalia"
 ESTADO="$HOME/.local/state/noctalia-juanjo/aspecto"
-TODOS=(noctalia juanjo propuesta)
+TODOS=(islas juanjo propuesta noctalia)
 actual="$(cat "$ESTADO" 2>/dev/null || echo noctalia)"
 nuevo="${1:-}"
 [[ -z "$nuevo" ]] && { echo "$actual"; exit 0; }

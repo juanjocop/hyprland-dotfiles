@@ -15,7 +15,8 @@ if f then
     nombre = f:read("l") or nombre
     f:close()
 end
-if nombre ~= "juanjo" and nombre ~= "propuesta" then nombre = "noctalia" end
+local existe = io.open(HOME .. "/.config/hypr-noctalia/aspectos/" .. nombre .. ".lua", "r")
+if existe then existe:close() else nombre = "noctalia" end
 require("aspectos." .. nombre)
 
 -- Noctalia ya anima sus superficies: las animaciones de capa de Hyprland encima dan tirones.

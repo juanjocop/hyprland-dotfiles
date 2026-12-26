@@ -1,0 +1,108 @@
+# Evolución de "juanjo": la misma barra flotante de cápsulas, pero agrupadas por función en vez de
+# una cajita por icono. El borde es discreto; el color de acento se reserva para los iconos.
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+terminal_colors = "standard"
+
+[bar.default]
+thickness = 44
+margin_edge = 8
+margin_ends = 10
+padding = 0
+widget_spacing = 8
+background_opacity = 0.0
+shadow = false
+font_scale = 1.08
+font_weight = 600
+color = "on_surface"
+icon_color = "primary"
+capsule = true
+capsule_fill = "surface"
+capsule_opacity = 0.9
+capsule_radius = 14.0
+capsule_padding = 12
+capsule_border = "outline_variant"
+capsule_border_width = 1.0
+capsule_thickness = 0.86
+start = ["group:inicio", "active_window"]
+center = ["media", "clock", "visualizador"]
+end = ["group:extras", "group:sensores", "group:sistema", "group:sesion"]
+
+[[bar.default.capsule_group]]
+id = "inicio"
+members = ["launcher", "workspaces"]
+fill = "surface"
+border = "outline_variant"
+opacity = 0.9
+radius = 14.0
+padding = 12.0
+widget_spacing = 10
+
+# De uso ocasional: asoma el botón de vídeo y al pasar el ratón salen luz nocturna, cafeína y bandeja.
+[[bar.default.capsule_group]]
+id = "extras"
+members = ["video", "nightlight", "caffeine", "tray"]
+fill = "surface"
+border = "outline_variant"
+opacity = 0.9
+radius = 14.0
+padding = 12.0
+widget_spacing = 10
+accordion = true
+accordion_direction = "start"
+
+[[bar.default.capsule_group]]
+id = "sensores"
+members = ["cpu_temp", "gpu_temp", "ram"]
+fill = "surface"
+border = "outline_variant"
+opacity = 0.9
+radius = 14.0
+padding = 12.0
+widget_spacing = 12
+
+[[bar.default.capsule_group]]
+id = "sistema"
+members = ["network", "bluetooth", "volume", "battery"]
+fill = "surface"
+border = "outline_variant"
+opacity = 0.9
+radius = 14.0
+padding = 12.0
+widget_spacing = 12
+
+[[bar.default.capsule_group]]
+id = "sesion"
+members = ["notifications", "session"]
+fill = "surface"
+border = "outline_variant"
+opacity = 0.9
+radius = 14.0
+padding = 12.0
+widget_spacing = 12
+
+[widget.clock]
+anchor = true
+font_scale = 1.12
+font_weight = 700
+
+[widget.visualizador]
+type = "audio_visualizer"
+width = 64
+color_1 = "primary"
+color_2 = "tertiary"
+
+[widget.workspaces]
+empty_color = "surface_container_highest"
+occupied_color = "secondary_container"
+active_pill_size = 2.0
+
+[widget.network]
+peek = true
+
+[widget.session]
+icon_color = "error"
+
+[shell.panel]
+transparency_mode = "soft"
