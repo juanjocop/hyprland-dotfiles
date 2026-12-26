@@ -54,7 +54,7 @@ LIVE_WALLPAPER_INTERVAL=300                    # segundos entre vídeos
 ### Estrenar el overlay en un equipo nuevo
 
 ```bash
-sudo pacman -S cava mpvpaper       # las dos únicas dependencias que aplicar.sh no instala
+sudo pacman -S cava mpvpaper flatpak   # lo que aplicar.sh no instala (Zen sí, vía flatpak)
 git clone … && cd hyprland-dotfiles
 ./check.sh                         # confirma que la base de ML4W no ha derivado
 ./aplicar.sh

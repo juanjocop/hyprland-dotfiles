@@ -208,6 +208,17 @@ credenciales** (Claude Desktop pedía login en cada arranque). El arreglo es
 **no** arregla `safeStorage` (verificado), solo el cifrado de cookies. Write-up completo en
 `README.md`; `check.sh` §6i lo vigila.
 
+**El llavero difiere por equipo**: sobremesa → KWallet (`ksecretd`), portátil → gnome-keyring.
+`llavero.sh` mira quién sirve `org.freedesktop.secrets` y elige `hyprland-portals.<llavero>.conf`.
+Que `ksecretd` esté corriendo no prueba nada: el portal lo activa aunque no sea el que manda.
+
+### El navegador por defecto se decide en tres sitios (don't re-derive)
+
+Asociaciones XDG, `$BROWSER` y `~/.config/ml4w/settings/browser.sh`; si no coinciden, los enlaces
+se abren en uno u otro según la app. `aplicar.sh` §8e los alinea a Zen y `check.sh` §6j los vigila.
+`xdg-settings get` **no** prueba que haya asociación: sin ninguna en `mimeapps.list` devuelve el
+primero que encuentra. `$BROWSER` lo pone uwsm al iniciar sesión (`env.d/*` va después de `env`).
+
 ## Working rules
 
 - **Never edit the live config by hand.** All customizations go into `overlay/`, then deploy
