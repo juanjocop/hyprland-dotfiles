@@ -83,6 +83,16 @@ selector— y poner vídeos en la carpeta si se quiere el fondo de vídeo.
 
 ---
 
+## En prueba: Hyprland + Noctalia, sin ML4W
+
+Desde el 2026-12-26 el **portátil** tiene una segunda sesión en el login, **Hyprland + Noctalia**, con
+configuración propia y sin tocar ML4W. ML4W dejó Waybar como opción secundaria en su 2.15 y nuestro
+tema vive ahí; si la prueba convence, sustituirá a ML4W. Todo está en [`noctalia/`](noctalia/README.md).
+
+> **Dentro de esa sesión no ejecutes `./aplicar.sh`.** `./check.sh` avisa de que `hyprsunset` e
+> `hypridle` no corren y lo recomienda, pero ahí están parados a propósito: arrancaría Waybar e
+> hypridle encima de Noctalia. Lo suyo es `noctalia/aplicar.sh`.
+
 ## Los tres comandos
 
 Todos se ejecutan desde la raíz del repo (`~/Proyectos/hyprland-dotfiles`).
@@ -875,6 +885,7 @@ overlay/                     ← fuente de verdad: solo lo que personalizamos
   wireplumber/wireplumber.conf.d/    regla que fija la salida HDMI al monitor con altavoces
   xdg-desktop-portal/hyprland-portals.<llavero>.conf  portal Secret (cifrado de cookies)
   uwsm/env.d/50-navegador            $BROWSER = Zen
+noctalia/                    ← sesión de prueba Hyprland + Noctalia, independiente de ML4W
 baseline/                    ← copia "virgen" de la base de ML4W (para detectar deriva)
 aplicar.sh · check.sh · capturar-baseline.sh · llavero.sh
 .claude/skills/cerrar-sesion/ ← skill de Claude Code para cerrar una sesión de trabajo

@@ -226,14 +226,15 @@ primero que encuentra. `$BROWSER` lo pone uwsm al iniciar sesión (`env.d/*` va 
 - After deploying, relaunch waybar via `~/.config/waybar/launch.sh` (not `SIGUSR2 waybar` —
   we're switching theme, not just reloading content) and validate the bar against the raw
   `sensors` / `nvidia-smi` output (see `02-tarea-temperaturas.md`).
-- **Optimus battery caveat (laptop only)**: polling `nvidia-smi` on an interval can keep the
-  dGPU awake. The GPU-in-battery behavior is an open decision — confirm with the user before
-  committing to a polling interval. Moot on the desktop (no battery, NVIDIA always driving
-  the displays).
-
-## Open decisions (ask the user)
-
-- GPU module behavior on battery (see the caveat above).
+- **Polling the laptop's GPU does not keep it awake: it never sleeps.** The GTX 1060's driver reports
+  `Runtime D3 status: Disabled by default` (`/proc/driver/nvidia/gpus/*/power`, measured 2026-12-27),
+  so the polling interval is not a battery concern.
+- **Two sessions coexist on the laptop** (trial since 2026-12-26): ML4W and `Hyprland + Noctalia`
+  (`noctalia/`, own `aplicar.sh`). Tell them apart with `$NOCTALIA_CONFIG_HOME` (set = Noctalia).
+  Inside Noctalia, **never run the root `aplicar.sh`**: it would start waybar and hypridle on top;
+  `check.sh` warning about hyprsunset/hypridle there is expected. Noctalia's GUI settings
+  (`~/.local/state/noctalia-juanjo/noctalia/settings.toml`) override the repo. Traps in
+  `noctalia/README.md`.
 
 *(Resolved: the repo is public at `github.com/juanjocop/hyprland-dotfiles`, default branch
 `main`.)*
