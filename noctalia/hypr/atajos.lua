@@ -62,7 +62,7 @@ cmd(M .. " + SHIFT + S", S .. "cajon.sh", "Meter o sacar del cajón")
 -- Noctalia
 noct(M .. " + SPACE", "panel-toggle launcher", "Lanzador")
 noct(M .. " + CTRL + RETURN", "panel-toggle launcher", "Lanzador")
-noct(M .. " + Tab", "window-switcher", "Selector de ventanas")
+noct(M .. " + Tab", "window-switcher hold", "Selector de ventanas (soltar SUPER elige)")
 noct(M .. " + V", "panel-toggle clipboard", "Portapapeles")
 noct(M .. " + CTRL + E", "panel-toggle launcher /emo", "Emojis")
 noct(M .. " + CTRL + S", "panel-toggle control-center", "Centro de control")

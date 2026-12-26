@@ -48,6 +48,14 @@ animaciones (`SUPER+SHIFT+A`), flotar todo (`SUPER+SHIFT+T`) y cerrar todas las 
   `~/.local/state/noctalia-juanjo/noctalia/settings.toml`. Si algo del repo no hace efecto, está ahí.
 - **Las plantillas de color van apagadas a propósito.** kitty, gtk y btop son symlinks al árbol de
   ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
+- **La terminal tiene carpeta propia** (`KITTY_CONFIG_DIRECTORY` → `~/.config/hypr-noctalia/kitty`):
+  hereda la de ML4W y solo cambia colores y opacidad. Afecta a las terminales que se abran nuevas.
+- **La pantalla de bloqueo lleva las posiciones del portátil** (`shell/15-bloqueo.toml`, `eDP-1`).
+  Si sus cambios no hacen efecto, es que Noctalia guardó `lockscreen_widgets` en `settings.toml`:
+  hay que quitar esas tablas de ahí.
+- **`probar.sh` se lleva el vídeo de fondo de la sesión real:** el plugin mpvpaper guarda su control
+  en `~/.local/state/noctalia`, común a todas las instancias. Se recupera con
+  `noctalia msg plugins disable noctalia/mpvpaper` y luego `enable`.
 - **`hyprsunset.service` se para al entrar**, no se deshabilita: al volver a ML4W arranca solo.
 - **El cava de fondo usa la paleta de ML4W**, así que puede no casar con la de Noctalia.
 - **Leer la temperatura de la GTX 1060 no la mantiene despierta: nunca se duerme.** El driver tiene

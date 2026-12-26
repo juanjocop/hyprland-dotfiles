@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 HYPR="$HOME/.config/hypr-noctalia"
 SHELL_DIR="$HOME/.config/noctalia-juanjo/noctalia"
 # Generados o propios de cada equipo: ni se copian, ni se borran, ni cuentan como diferencia.
-EXC=(--exclude=colores.lua --exclude=monitores-local.lua --exclude=20-aspecto.toml --exclude=palettes)
+EXC=(--exclude=colores.lua --exclude=colores.conf --exclude=monitores-local.lua --exclude=20-aspecto.toml --exclude=palettes)
 # La plantilla se llama igual que el fichero generado; en shell/ sí hay que copiarla.
 EXC_SHELL=(--exclude=20-aspecto.toml --exclude=palettes)
 

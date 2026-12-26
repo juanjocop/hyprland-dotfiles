@@ -22,6 +22,11 @@ input_path = "plantillas/colores.lua"
 output_path = "~/.config/hypr-noctalia/colores.lua"
 post_hook = "hyprctl reload"
 
+[theme.templates.user.kitty]
+input_path = "plantillas/kitty.conf"
+output_path = "~/.config/hypr-noctalia/kitty/colores.conf"
+post_hook = "pkill -USR1 -x kitty || true"
+
 [wallpaper]
 directory = "~/.config/ml4w/wallpapers"
 

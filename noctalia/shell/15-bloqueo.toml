@@ -1,0 +1,64 @@
+# Pantalla de bloqueo: el fondo desenfocado, reloj grande y la música que suene.
+# Las posiciones son del portátil (eDP-1, 1920x1080). En otro equipo no casa ninguna salida y
+# Noctalia pone su caja de contraseña por defecto: se puede desbloquear igual.
+[lockscreen]
+blur_intensity = 0.6
+tint_intensity = 0.55
+transition = ["fade"]
+transition_duration = 500
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["hora", "fecha", "lockscreen-login-box@eDP-1"]
+
+[lockscreen_widgets.widget.hora]
+type = "clock"
+output = "eDP-1"
+cx = 960.0
+cy = 330.0
+box_width = 760.0
+box_height = 230.0
+
+[lockscreen_widgets.widget.hora.settings]
+format = "{:%H:%M}"
+font_family = "Fira Sans Light"
+center_text = true
+color = "primary"
+background = false
+shadow = true
+
+[lockscreen_widgets.widget.fecha]
+type = "clock"
+output = "eDP-1"
+cx = 960.0
+cy = 480.0
+box_width = 620.0
+box_height = 44.0
+
+[lockscreen_widgets.widget.fecha.settings]
+format = "{:%A, %d de %B}"
+font_family = "Fira Sans"
+center_text = true
+color = "on_surface"
+background = false
+shadow = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+type = "login_box"
+output = "eDP-1"
+cx = 960.0
+cy = 860.0
+box_width = 560.0
+box_height = 150.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+layout = "regular"
+show_weather = false
+show_media = true
+show_session_buttons = false
+background_color = "surface"
+background_opacity = 0.7
+background_radius = 20.0
+input_radius = 14.0
+center_password_text = true
