@@ -42,6 +42,14 @@ Sin equivalente por ahora: extraer texto (`SUPER+ALT+A`), modo juego (`SUPER+ALT
 animaciones (`SUPER+SHIFT+A`), flotar todo (`SUPER+SHIFT+T`) y cerrar todas las instancias
 (`SUPER+SHIFT+Q`).
 
+## Botón de actualizaciones
+
+Widget propio (`shell/plugins-propios/actualizaciones`), equivalente al `custom/updates` de ML4W:
+cuenta pacman, AUR y Flatpak cada 30 min, sale en ámbar con más de 25 y en rojo con más de 100, y
+desaparece si no hay nada. Clic: abre una terminal que enseña lo pendiente y pregunta antes de
+actualizar. Clic derecho: recontar. Se descartó el plugin `arch-updater` de la comunidad: 4.700
+líneas, instala reglas de polkit en `/etc` y no cambia de color según la cantidad.
+
 ## Lo que no es evidente
 
 - **Los Ajustes de Noctalia ganan al repo.** Se guardan en

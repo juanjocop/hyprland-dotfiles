@@ -1,0 +1,14 @@
+id = "juanjocop/actualizaciones"
+name = "Actualizaciones"
+version = "1.0.0"
+plugin_api = 43
+author = "juanjocop"
+license = "MIT"
+icon = "package"
+description = "Cuenta lo pendiente en pacman, AUR y Flatpak; cambia de color según la cantidad y abre la terminal para actualizar."
+dependencies = ["checkupdates", "kitty"]
+tags = ["bar", "system"]
+
+[[widget]]
+id = "barra"
+entry = "widget.luau"

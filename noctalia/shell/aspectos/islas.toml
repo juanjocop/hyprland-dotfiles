@@ -27,7 +27,7 @@ capsule_border_width = 1.0
 capsule_thickness = 0.86
 start = ["group:inicio", "active_window"]
 center = ["media", "clock", "visualizador"]
-end = ["group:extras", "group:sensores", "group:sistema", "group:sesion"]
+end = ["actualizaciones", "group:extras", "group:sensores", "group:sistema", "group:sesion"]
 
 [[bar.default.capsule_group]]
 id = "inicio"

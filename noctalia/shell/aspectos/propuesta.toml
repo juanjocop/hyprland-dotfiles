@@ -14,7 +14,7 @@ concave_edge_corners = true
 background_opacity = 0.85
 widget_spacing = 8
 padding = 12
-end = ["media", "group:sensores", "tray", "video", "nightlight", "caffeine", "network", "bluetooth", "volume", "battery", "notifications", "session"]
+end = ["media", "actualizaciones", "group:sensores", "tray", "video", "nightlight", "caffeine", "network", "bluetooth", "volume", "battery", "notifications", "session"]
 
 [[bar.default.capsule_group]]
 id = "sensores"

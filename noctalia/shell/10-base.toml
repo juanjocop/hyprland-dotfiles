@@ -74,8 +74,20 @@ enabled = true
 gpu_poll_seconds = 5.0
 
 [plugins]
-enabled = ["noctalia/mpvpaper"]
+enabled = ["noctalia/mpvpaper", "juanjocop/actualizaciones"]
 auto_update = "none"
+
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "propios"
+kind = "path"
+location = "~/.config/noctalia-juanjo/noctalia/plugins-propios"
+enabled = true
 
 [plugin_settings."noctalia/mpvpaper"]
 video_directory = "~/Vídeos/Hidamari"
@@ -90,7 +102,7 @@ order = ["default"]
 position = "top"
 start = ["launcher", "workspaces", "active_window"]
 center = ["clock"]
-end = ["media", "cpu_temp", "gpu_temp", "ram", "tray", "video", "nightlight", "caffeine", "network", "bluetooth", "volume", "battery", "notifications", "session"]
+end = ["media", "actualizaciones", "cpu_temp", "gpu_temp", "ram", "tray", "video", "nightlight", "caffeine", "network", "bluetooth", "volume", "battery", "notifications", "session"]
 
 [widget.clock]
 format = "{:%H:%M  %a %d}"
@@ -115,6 +127,9 @@ type = "sysmon"
 stat = "ram_pct"
 glyph = "memory"
 visualization = "none"
+
+[widget.actualizaciones]
+type = "juanjocop/actualizaciones:barra"
 
 [widget.video]
 type = "noctalia/mpvpaper:mpvpaper"

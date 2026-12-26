@@ -19,6 +19,11 @@ hl.window_rule({
     float = true, center = true,
 })
 hl.window_rule({
+    name = "actualizar-sistema",
+    match = { class = "^actualizar-sistema$" },
+    float = true, center = true, size = { "monitor_w*0.50", "monitor_h*0.60" },
+})
+hl.window_rule({
     name = "pip",
     match = { title = "^[Pp]icture.?[Ii]n.?[Pp]icture.*$" },
     float = true, pin = true, keep_aspect_ratio = true,
