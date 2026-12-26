@@ -32,7 +32,6 @@ OURS=(
   ml4w-juanjo/hypridle-vuelta.conf
   hypr/custom.lua
   wireplumber/wireplumber.conf.d/51-salida-hdmi-dp2.conf
-  xdg-desktop-portal/hyprland-portals.conf
   uwsm/env.d/50-navegador
 )
 for f in "${OURS[@]}"; do
@@ -187,11 +186,18 @@ if command -v pactl >/dev/null; then
 fi
 
 # 6i. Llavero de las apps Electron. Dos piezas independientes, las dos necesarias:
-#     a) el portal Secret mapeado a kwallet (lo despliega aplicar.sh vía hyprland-portals.conf);
+#     a) el portal Secret mapeado al llavero de ESTE equipo (llavero.sh elige el fichero);
 #     b) --password-store=gnome-libsecret en el lanzador de Claude Desktop, porque el safeStorage
 #        de Electron NO usa el portal: deduce el backend de $XDG_CURRENT_DESKTOP y "Hyprland" no
 #        está en su lista → cae a basic_text, isEncryptionAvailable=false y la app pide login en
 #        CADA arranque. El lanzador lo regenera aplicar.sh desde el del paquete.
+llavero="$("$ROOT/llavero.sh")"
+if [[ -z "$llavero" ]]; then
+  echo "ℹ  no detecto el llavero de este equipo  → portal Secret sin comprobar"
+elif ! cmp -s "$ROOT/overlay/xdg-desktop-portal/hyprland-portals.$llavero.conf" \
+              "$LIVE/xdg-desktop-portal/hyprland-portals.conf"; then
+  echo "⤴  el portal Secret no apunta a $llavero  → ./aplicar.sh"; status=1
+fi
 usr_desktop="$HOME/.local/share/applications/com.anthropic.Claude.desktop"
 if [[ -f /usr/share/applications/com.anthropic.Claude.desktop ]]; then
   if ! grep -q -- '--password-store=' "$usr_desktop" 2>/dev/null; then

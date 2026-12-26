@@ -160,11 +160,17 @@ fi
 #     primero el portal Secret, que en Hyprland no lo mapeaba nadie; con él Chromium cifra las
 #     cookies con clave real del llavero en vez de la ofuscación `v10` de clave fija. Detalle
 #     largo en el propio fichero. Namespace ajeno a ML4W (~/.config/xdg-desktop-portal/) → cero
-#     deriva.
-mkdir -p "$DEST/xdg-desktop-portal"
+#     deriva. El llavero NO es el mismo en los dos equipos (sobremesa: KWallet; portátil:
+#     gnome-keyring), así que hay un fichero por llavero y llavero.sh dice cuál toca.
 xdp_conf="xdg-desktop-portal/hyprland-portals.conf"
-if ! cmp -s "$ROOT/overlay/$xdp_conf" "$DEST/$xdp_conf"; then
-  cp -f "$ROOT/overlay/$xdp_conf" "$DEST/$xdp_conf"
+llavero="$("$ROOT/llavero.sh")"
+xdp_over="$ROOT/overlay/xdg-desktop-portal/hyprland-portals.$llavero.conf"
+if [[ -z "$llavero" ]]; then
+  # Sin sesión gráfica (TTY) puede no haber llavero vivo: mejor no tocar que apuntar al que no es.
+  echo "ℹ  no detecto el llavero de este equipo  → portal Secret sin tocar"
+elif ! cmp -s "$xdp_over" "$DEST/$xdp_conf"; then
+  mkdir -p "$DEST/xdg-desktop-portal"
+  cp -f "$xdp_over" "$DEST/$xdp_conf"
   # Solo si el servicio está vivo: aplicar.sh también debe poder correrse desde un TTY.
   # Reiniciar el frontend corta cualquier compartición de pantalla en curso, por eso se hace
   # únicamente cuando el config ha cambiado de verdad.

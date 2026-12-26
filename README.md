@@ -25,6 +25,7 @@ ni plantillas:
 | Sensor de CPU (`coretemp` ↔ `k10temp`) | `scripts/cputemp.sh` busca el hwmon por **nombre** |
 | Dirección PCI y modelo de la GPU | `scripts/gputemp.sh` los saca de `lspci` y de `nvidia-smi` |
 | Cuántas pantallas tienen fondo de vídeo | `scripts/livewallpaper.sh` da **un desplegable por monitor**; el 2º se oculta entero si no hay |
+| Llavero (KWallet ↔ gnome-keyring) | `llavero.sh` mira quién sirve `org.freedesktop.secrets`; hay un `hyprland-portals.<llavero>.conf` por cada uno y se copia el que toca |
 | Sin batería en el sobremesa | waybar descarta el módulo solo si no hay ninguna |
 
 Así se mantiene intacta la regla de oro (*el vivo es una copia byte a byte del overlay*) y
@@ -807,7 +808,8 @@ otros no. **No es intermitencia del llavero, es una carrera.**
    `~/.local/share/applications/` a partir del del paquete en cada pase, en vez de versionar una
    copia: así una actualización de `claude-desktop` no nos deja un lanzador viejo, y `~/.local/share`
    gana sobre `/usr/share`.
-2. **El portal Secret mapeado a kwallet** (`overlay/xdg-desktop-portal/hyprland-portals.conf`) —
+2. **El portal Secret mapeado al llavero del equipo** (`overlay/xdg-desktop-portal/`; KWallet en el
+   sobremesa, gnome-keyring en el portátil) —
    esta **no** arregla el login. Verificado: con el portal puesto y sin el flag, la app seguía en
    `basic_text`, porque `safeStorage` va por el os_crypt **síncrono**, que ni mira el portal. Lo
    que sí arregla es el os_crypt **asíncrono**, por donde Chromium cifra las **cookies**: en
@@ -871,10 +873,10 @@ overlay/                     ← fuente de verdad: solo lo que personalizamos
   ml4w/scripts/ml4w-toggle-hyprsunset  shim: delega el toggle en nightlight.sh
   ml4w/scripts/ml4w-wallpaper          parche: matugen en oscuro aunque el flag diga `true`
   wireplumber/wireplumber.conf.d/    regla que fija la salida HDMI al monitor con altavoces
-  xdg-desktop-portal/hyprland-portals.conf  portal Secret → kwallet (cifrado de cookies)
+  xdg-desktop-portal/hyprland-portals.<llavero>.conf  portal Secret (cifrado de cookies)
   uwsm/env.d/50-navegador            $BROWSER = Zen
 baseline/                    ← copia "virgen" de la base de ML4W (para detectar deriva)
-aplicar.sh · check.sh · capturar-baseline.sh
+aplicar.sh · check.sh · capturar-baseline.sh · llavero.sh
 00-…03-*.md · CLAUDE.md      ← contexto, decisiones y notas de diseño
 ```
 
