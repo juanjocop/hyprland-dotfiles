@@ -64,6 +64,9 @@ líneas, instala reglas de polkit en `/etc` y no cambia de color según la canti
   ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
 - **La terminal tiene carpeta propia** (`KITTY_CONFIG_DIRECTORY` → `~/.config/hypr-noctalia/kitty`):
   hereda la de ML4W y solo cambia colores y opacidad. Afecta a las terminales que se abran nuevas.
+  Para las ya abiertas, `pkill -USR1 -x kitty` recarga la configuración sin cerrarlas.
+- **Las cápsulas de la barra no deben bajar del 50 % de opacidad:** la regla `noctalia-blur` de
+  `aspecto.lua` lleva `ignore_alpha = 0.5`, y por debajo se quedan sin desenfoque.
 - **La pantalla de bloqueo lleva las posiciones del portátil** (`shell/15-bloqueo.toml`, `eDP-1`).
   Si sus cambios no hacen efecto, es que Noctalia guardó `lockscreen_widgets` en `settings.toml`:
   hay que quitar esas tablas de ahí.

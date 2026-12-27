@@ -1,5 +1,5 @@
 -- Evolución de "juanjo": huecos alineados con la barra, borde con degradado del fondo y desenfoque
--- detrás de la terminal (al 70 % y con vídeo debajo, sin él el texto compite con el fondo).
+-- detrás de la terminal (al 50 % y con vídeo debajo, sin él el texto compite con el fondo).
 hl.config({
     general = {
         gaps_in = 5, gaps_out = 10, border_size = 2,
