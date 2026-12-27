@@ -21,7 +21,7 @@ huerfanos() {
     fi
     # Intro sin marcar nada = no quitar ninguno. En gum 2 Espacio no marca (comprobado).
     mapfile -t elegidos < <(gum choose --no-limit --height 20 \
-        --header "Tab o x marca · Intro confirma · Esc salta" <<<"$lista" | awk '{print $1}')
+        --header "Tab o x marca · Ctrl+A todos · Intro confirma · Esc salta" <<<"$lista" | awk '{print $1}')
     if ((${#elegidos[@]})); then
         sudo pacman -Rns "${elegidos[@]}" || return 0
     else
