@@ -19,9 +19,9 @@ huerfanos() {
         printf '%s\n' "$lista" "" "Para quitar alguno: sudo pacman -Rns <nombre>"
         return 0
     fi
-    # Intro sin marcar nada = no quitar ninguno.
+    # Intro sin marcar nada = no quitar ninguno. En gum 2 Espacio no marca (comprobado).
     mapfile -t elegidos < <(gum choose --no-limit --height 20 \
-        --header "Espacio marca · Intro confirma · Esc salta" <<<"$lista" | awk '{print $1}')
+        --header "Tab o x marca · Intro confirma · Esc salta" <<<"$lista" | awk '{print $1}')
     if ((${#elegidos[@]})); then
         sudo pacman -Rns "${elegidos[@]}" || return 0
     else
