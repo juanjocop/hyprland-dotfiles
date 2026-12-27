@@ -47,7 +47,8 @@ animaciones (`SUPER+SHIFT+A`), flotar todo (`SUPER+SHIFT+T`) y cerrar todas las 
 Widget propio (`shell/plugins-propios/actualizaciones`), equivalente al `custom/updates` de ML4W:
 cuenta pacman, AUR y Flatpak cada 30 min, sale en ámbar con más de 25 y en rojo con más de 100, y
 desaparece si no hay nada. Clic: abre una terminal que enseña lo pendiente y pregunta antes de
-actualizar. Clic derecho: recontar. Se descartó el plugin `arch-updater` de la comunidad: 4.700
+actualizar. Clic derecho: recontar. flatpak pasa por `sin-parpadeo.py`: en cada giro de la
+ruedecita borra y reescribe su tabla, y kitty llegaba a pintarla vacía. Se descartó el plugin `arch-updater` de la comunidad: 4.700
 líneas, instala reglas de polkit en `/etc` y no cambia de color según la cantidad.
 
 ## Lo que no es evidente

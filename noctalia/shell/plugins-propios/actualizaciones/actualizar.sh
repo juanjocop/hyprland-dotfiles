@@ -8,7 +8,7 @@ echo -e "\n\e[1;34m── Flatpak ──\e[0m"; flatpak remote-ls --updates --co
 echo
 read -rp "¿Actualizar ahora? [s/N] " r
 if [[ "$r" =~ ^[sS]$ ]]; then
-    paru -Syu && flatpak update
+    paru -Syu && "$(dirname "$0")/sin-parpadeo.py" flatpak update
     echo
     [[ -d "/usr/lib/modules/$(uname -r)" ]] || echo -e "\e[1;33mSe ha actualizado el kernel: conviene reiniciar.\e[0m"
     read -rp "Terminado. Pulsa Intro para cerrar."
