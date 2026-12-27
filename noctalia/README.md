@@ -48,7 +48,12 @@ Widget propio (`shell/plugins-propios/actualizaciones`), equivalente al `custom/
 cuenta pacman, AUR y Flatpak cada 30 min, sale en ámbar con más de 25 y en rojo con más de 100, y
 desaparece si no hay nada. Clic: abre una terminal que enseña lo pendiente y pregunta antes de
 actualizar. Clic derecho: recontar. flatpak pasa por `sin-parpadeo.py`: en cada giro de la
-ruedecita borra y reescribe su tabla, y kitty llegaba a pintarla vacía. Se descartó el plugin `arch-updater` de la comunidad: 4.700
+ruedecita borra y reescribe su tabla, y kitty llegaba a pintarla vacía.
+
+Al terminar ofrece **limpiar** (`limpiar.sh`, también se puede lanzar suelto): huérfanos a elegir uno a
+uno, componentes de Flatpak sin uso, caché de pacman dejando las 2 últimas versiones, y aviso de
+`.pacnew`. No se usa `cachy-update` porque quita los huérfanos todos o ninguno, y en el portátil
+aparecían como tales `rust`, `cmake` y `clang21`. Se descartó el plugin `arch-updater` de la comunidad: 4.700
 líneas, instala reglas de polkit en `/etc` y no cambia de color según la cantidad.
 
 ## Lo que no es evidente
