@@ -13,7 +13,7 @@ hl.config({
         active_opacity = 1.0, inactive_opacity = 1.0, fullscreen_opacity = 1.0,
         dim_inactive = true, dim_strength = 0.08,
         shadow = { enabled = true, range = 16, render_power = 3, color = "rgba(00000055)" },
-        blur = { enabled = true, size = 6, passes = 2, vibrancy = 0.17 },
+        blur = { enabled = true, size = 3, passes = 2, vibrancy = 0.17 },
     },
 })
 hl.curve("salida", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
