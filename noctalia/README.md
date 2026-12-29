@@ -73,6 +73,9 @@ líneas, instala reglas de polkit en `/etc` y no cambia de color según la canti
   Para las ya abiertas, `pkill -USR1 -x kitty` recarga la configuración sin cerrarlas.
 - **Las cápsulas de la barra no deben bajar del 50 % de opacidad:** la regla `noctalia-blur` de
   `aspecto.lua` lleva `ignore_alpha = 0.5`, y por debajo se quedan sin desenfoque.
+- **En `islas` los paneles van flotantes a propósito:** enganchados a la barra se quedan sin fondo (la
+  barra tiene opacidad 0) y el texto de detrás se mezcla con el suyo. El de fondos de vídeo sigue así:
+  su plugin fija `placement = "attached"` y no da opción de cambiarlo.
 - **La pantalla de bloqueo lleva las posiciones del portátil** (`shell/15-bloqueo.toml`, `eDP-1`).
   Las del sobremesa van en `equipos/`. Si sus cambios no hacen efecto, es que Noctalia guardó `lockscreen_widgets` en `settings.toml`:
   hay que quitar esas tablas de ahí.
