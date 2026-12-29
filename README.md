@@ -85,7 +85,7 @@ selector— y poner vídeos en la carpeta si se quiere el fondo de vídeo.
 
 ## En prueba: Hyprland + Noctalia, sin ML4W
 
-Desde el 2026-12-26 el **portátil** tiene una segunda sesión en el login, **Hyprland + Noctalia**, con
+Desde el 2026-12-26 el **portátil**, y desde el 2026-12-29 el **sobremesa**, tienen una segunda sesión en el login, **Hyprland + Noctalia**, con
 configuración propia y sin tocar ML4W. ML4W dejó Waybar como opción secundaria en su 2.15 y nuestro
 tema vive ahí; si la prueba convence, sustituirá a ML4W. Todo está en [`noctalia/`](noctalia/README.md).
 
@@ -535,6 +535,9 @@ solo llama a `despertar-pantallas.sh` si esa marca existe. El `$SELLO` de aquel 
 este caso: deduplica dos encendidos seguidos, no un encendido sin apagado previo.
 
 ### La pantalla que se encendía sola (el vigilante)
+
+> **La KTC ya no está** (12/2026, devuelta en garantía; llegará una Gigabyte). Todo lo que sigue sobre la
+> DP-1 la describe a ella. Con la pantalla nueva probada, revisar qué parte del rescate sobra (issue #12).
 
 `dpms disable` apaga las dos, pero **la DP-1 (KTC H27E6, la de 240 Hz) se volvía a encender sola a
 los ~8 s y se quedaba encendida toda la noche**. Es el **mismo tirón de enlace DisplayPort** de la

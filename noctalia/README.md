@@ -2,7 +2,7 @@
 
 Hyprland con configuración propia y [Noctalia](https://docs.noctalia.dev) 5.8 como barra, lanzador,
 notificaciones, bloqueo e inactividad. Convive con ML4W sin compartir ficheros: es una entrada más
-en el login. En prueba en el **portátil** desde el 2026-12-26; el sobremesa, solo si convence.
+en el login. En prueba en el **portátil** desde el 2026-12-26 y en el **sobremesa** desde el 2026-12-29.
 
 ## Uso
 
@@ -21,6 +21,12 @@ sudo install -Dm644 noctalia/sesion/hyprland-noctalia.desktop /usr/local/share/w
 
 > `probar.sh` no recibe teclado ni ratón si no lo miras, así que a los 30 min **suspendería el equipo
 > de verdad**. Activa la cafeína dentro si lo vas a dejar abierto.
+
+## Lo propio de cada equipo
+
+`equipos/<hostname>/` (opcional) se despliega encima de lo común: `monitores-local.lua` con las pantallas y
+`30-equipo.toml` con lo de Noctalia, que se lee el último. El portátil no tiene carpeta: lo común ya
+lleva sus valores. En el sobremesa cambian la ASUS (DP-2), las posiciones del bloqueo y la carpeta de vídeos.
 
 ## Aspectos
 
@@ -68,11 +74,16 @@ líneas, instala reglas de polkit en `/etc` y no cambia de color según la canti
 - **Las cápsulas de la barra no deben bajar del 50 % de opacidad:** la regla `noctalia-blur` de
   `aspecto.lua` lleva `ignore_alpha = 0.5`, y por debajo se quedan sin desenfoque.
 - **La pantalla de bloqueo lleva las posiciones del portátil** (`shell/15-bloqueo.toml`, `eDP-1`).
-  Si sus cambios no hacen efecto, es que Noctalia guardó `lockscreen_widgets` en `settings.toml`:
+  Las del sobremesa van en `equipos/`. Si sus cambios no hacen efecto, es que Noctalia guardó `lockscreen_widgets` en `settings.toml`:
   hay que quitar esas tablas de ahí.
 - **`probar.sh` se lleva el vídeo de fondo de la sesión real:** el plugin mpvpaper guarda su control
   en `~/.local/state/noctalia`, común a todas las instancias. Se recupera con
   `noctalia msg plugins disable noctalia/mpvpaper` y luego `enable`.
+- **`probar.sh` también ensucia `settings.toml`:** guarda ahí las posiciones del bloqueo con la ventana
+  como si fuera una pantalla (`WAYLAND-1`), y a partir de entonces ganan a las del repo. Al cerrar la
+  prueba, quitar sus tablas `lockscreen_widgets`.
+- **La batería que sale en el sobremesa es la del ratón:** sin batería propia, el widget enseña la del
+  periférico con menos carga.
 - **`hyprsunset.service` se para al entrar**, no se deshabilita: al volver a ML4W arranca solo.
 - **El cava de fondo usa la paleta de ML4W**, así que puede no casar con la de Noctalia.
 - **Leer la temperatura de la GTX 1060 no la mantiene despierta: nunca se duerme.** El driver tiene

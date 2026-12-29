@@ -75,7 +75,9 @@ themes moves everything), `<variation>/style.css` (look), `<variation>/config.sh
   written against.
 - **Sobremesa (desktop)**, hostname `cachyos-equipaso` — **AMD Ryzen 7 9800X3D** (has an
   integrated Radeon iGPU, `amdgpu`) + **NVIDIA RTX 5070 Ti** (Blackwell, open kernel module
-  driver `610.x`). The **monitors hang off the NVIDIA** (card1: DP-1 **300Hz on purpose** — the KTC panel shows horizontal stripes at lower refresh rates; mode lives in the non-overlay `monitors.lua`, see `00-contexto-y-hardware.md` — + DP-2); the AMD
+  driver `610.x`). **The KTC H27E6 on DP-1 is gone since 2026-12 (returned under warranty; a
+  Gigabyte will replace it)**: until then DP-2 is the only monitor, and everything below about DP-1
+  describes the KTC. The **monitors hang off the NVIDIA** (card1: DP-1 **300Hz on purpose** — the KTC panel shows horizontal stripes at lower refresh rates; mode lives in the non-overlay `monitors.lua`, see `00-contexto-y-hardware.md` — + DP-2); the AMD
   iGPU has nothing plugged in, so `amdgpu ... Cannot find any crtc or sizes` in the journal
   is **benign noise**. The **black screen after the monitors slept is three distinct failures with
   the same symptom** — don't conflate them; `coredumpctl list` separates the first from the other
@@ -229,12 +231,12 @@ primero que encuentra. `$BROWSER` lo pone uwsm al iniciar sesión (`env.d/*` va 
 - **Polling the laptop's GPU does not keep it awake: it never sleeps.** The GTX 1060's driver reports
   `Runtime D3 status: Disabled by default` (`/proc/driver/nvidia/gpus/*/power`, measured 2026-12-27),
   so the polling interval is not a battery concern.
-- **Two sessions coexist on the laptop** (trial since 2026-12-26): ML4W and `Hyprland + Noctalia`
+- **Two sessions coexist on both machines** (trial since 2026-12-26 laptop, 2026-12-29 desktop): ML4W and `Hyprland + Noctalia`
   (`noctalia/`, own `aplicar.sh`). Tell them apart with `$NOCTALIA_CONFIG_HOME` (set = Noctalia).
   Inside Noctalia, **never run the root `aplicar.sh`**: it would start waybar and hypridle on top;
   `check.sh` warning about hyprsunset/hypridle there is expected. Noctalia's GUI settings
   (`~/.local/state/noctalia-juanjo/noctalia/settings.toml`) override the repo. Traps in
-  `noctalia/README.md`.
+  `noctalia/README.md`. Per-machine values go in `noctalia/equipos/<hostname>/`.
 
 *(Resolved: the repo is public at `github.com/juanjocop/hyprland-dotfiles`, default branch
 `main`.)*

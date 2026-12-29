@@ -1,0 +1,40 @@
+# Sobremesa. Se lee después de los demás .toml, así que gana a la base y al aspecto (no a los Ajustes).
+[plugin_settings."noctalia/mpvpaper"]
+video_directory = "~/Vídeos/hidamari"
+
+# Bloqueo de 15-bloqueo.toml, recolocado para la ASUS (DP-2, 2560x1440).
+[lockscreen_widgets]
+widget_order = ["hora", "fecha", "lockscreen-login-box@DP-2"]
+
+[lockscreen_widgets.widget.hora]
+output = "DP-2"
+cx = 1280.0
+cy = 440.0
+box_width = 1012.0
+box_height = 306.0
+
+[lockscreen_widgets.widget.fecha]
+output = "DP-2"
+cx = 1280.0
+cy = 640.0
+box_width = 826.0
+box_height = 58.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+type = "login_box"
+output = "DP-2"
+cx = 1280.0
+cy = 1146.0
+box_width = 560.0
+box_height = 150.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+layout = "regular"
+show_weather = false
+show_media = true
+show_session_buttons = false
+background_color = "surface"
+background_opacity = 0.7
+background_radius = 20.0
+input_radius = 14.0
+center_password_text = true
