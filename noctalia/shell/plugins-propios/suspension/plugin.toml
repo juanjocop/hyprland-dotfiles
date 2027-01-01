@@ -1,0 +1,13 @@
+id = "juanjocop/suspension"
+name = "Suspensión"
+version = "1.0.0"
+plugin_api = 43
+author = "juanjocop"
+license = "MIT"
+icon = "zzz"
+description = "Desactiva solo la suspensión automática: el bloqueo y el apagado de pantallas siguen funcionando."
+tags = ["bar", "system"]
+
+[[widget]]
+id = "barra"
+entry = "widget.luau"

@@ -65,6 +65,18 @@ uno, componentes de Flatpak sin uso, caché de pacman dejando las 2 últimas ver
 aparecían como tales `rust`, `cmake` y `clang21`. Se descartó el plugin `arch-updater` de la comunidad: 4.700
 líneas, instala reglas de polkit en `/etc` y no cambia de color según la cantidad.
 
+## Botón de suspensión
+
+Widget propio (`shell/plugins-propios/suspension`), equivalente al interruptor 󰤄 de ML4W: desactiva
+**solo la suspensión automática** de los 30 min, para dejar algo trabajando; el bloqueo y el apagado
+de pantallas siguen igual. La cafeína, en cambio, lo para todo. En ámbar y tachado: desactivada.
+
+La suspensión de `[idle]` no usa la acción de serie sino `suspender.sh`, que mira la marca
+`$XDG_RUNTIME_DIR/noctalia-sin-suspension` que pone el botón. La marca se borra al cerrar sesión o
+reiniciar, a propósito. No se usa `config-set` porque lo guardaría en `settings.toml` para siempre.
+Suspender a mano sigue funcionando. Para saber si se suspendió o se omitió:
+`journalctl -t noctalia-suspension`.
+
 ## Lo que no es evidente
 
 - **Los Ajustes de Noctalia ganan al repo.** Se guardan en

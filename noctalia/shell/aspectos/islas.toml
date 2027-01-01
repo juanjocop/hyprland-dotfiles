@@ -74,7 +74,8 @@ widget_spacing = 12
 
 [[bar.default.capsule_group]]
 id = "sesion"
-members = ["notifications", "session"]
+# La suspensión va aquí y no con la cafeína para que se vea siempre: es fácil dejársela desactivada.
+members = ["suspension", "notifications", "session"]
 fill = "surface"
 border = "outline_variant"
 opacity = 0.7

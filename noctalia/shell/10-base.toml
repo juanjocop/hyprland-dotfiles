@@ -67,14 +67,16 @@ enabled = true
 
 [idle.behavior.suspend]
 timeout = 1800
-action = "lock_and_suspend"
+# Pasa por el script para que el botón de la barra pueda desactivarla sin tocar lo demás.
+action = "command"
+command = "bash ~/.config/noctalia-juanjo/noctalia/plugins-propios/suspension/suspender.sh"
 enabled = true
 
 [system.monitor]
 gpu_poll_seconds = 5.0
 
 [plugins]
-enabled = ["noctalia/mpvpaper", "juanjocop/actualizaciones"]
+enabled = ["noctalia/mpvpaper", "juanjocop/actualizaciones", "juanjocop/suspension"]
 auto_update = "none"
 
 [[plugins.source]]
@@ -102,7 +104,7 @@ order = ["default"]
 position = "top"
 start = ["launcher", "workspaces", "active_window"]
 center = ["clock"]
-end = ["media", "actualizaciones", "cpu_temp", "gpu_temp", "ram", "tray", "video", "nightlight", "caffeine", "network", "bluetooth", "volume", "battery", "notifications", "session"]
+end = ["media", "actualizaciones", "cpu_temp", "gpu_temp", "ram", "tray", "video", "nightlight", "caffeine", "suspension", "network", "bluetooth", "volume", "battery", "notifications", "session"]
 
 [widget.clock]
 format = "{:%H:%M  %a %d}"
@@ -130,6 +132,9 @@ visualization = "none"
 
 [widget.actualizaciones]
 type = "juanjocop/actualizaciones:barra"
+
+[widget.suspension]
+type = "juanjocop/suspension:barra"
 
 [widget.video]
 type = "noctalia/mpvpaper:mpvpaper"
