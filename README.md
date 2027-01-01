@@ -80,6 +80,7 @@ selector— y poner vídeos en la carpeta si se quiere el fondo de vídeo.
 | **Control de inactividad** | Botón 󰅶 desplegable en la barra: desactiva por separado el **bloqueo**, el **apagado de pantallas** y la **suspensión** (para dejar algo trabajando solo). Incluye el **vigilante** que reapaga la DP-1 cuando se enciende sola, y **SUPER+SHIFT+D** para despertar las pantallas a ciegas | `overlay/ml4w-juanjo/scripts/idle-guard.sh` + `overlay/hypr/hypridle.conf` + `overlay/hypr/custom.lua` |
 | **Salida de audio fija al monitor con altavoces** (sobremesa) | Ancla la tarjeta HDMI de la NVIDIA en el conector del **ASUS MG278 (DP-2)**; sin esto WirePlumber se iba solo al **DP-1**, que es mudo | `overlay/wireplumber/wireplumber.conf.d/51-salida-hdmi-dp2.conf` |
 | **Navegador por defecto: Zen** | Lo instala desde Flathub si falta y alinea los tres sitios donde se elige navegador | `overlay/uwsm/env.d/50-navegador` + `aplicar.sh` §8e |
+| **Cuidado del OLED** (sobremesa, Gigabyte MO27Q2A) | Barra escondida en esa pantalla y apagado a los 5 min, en Noctalia y en Plasma (no en ML4W). Datos y menú del monitor en `00-contexto-y-hardware.md` | `noctalia/equipos/cachyos-equipaso/` + `plasma/aplicar.sh` |
 
 ---
 

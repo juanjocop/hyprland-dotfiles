@@ -136,8 +136,9 @@ themes moves everything), `<variation>/style.css` (look), `<variation>/config.sh
   never a monitor that is *on*.
 
   **HDMI audio**: the NVIDIA card (`GB203`) puts **each connector in a different profile**, and the
-  DP-1 one — **the monitor with no speakers** — has the higher priority (5900 vs 5700), so
-  WirePlumber drifted back to it on its own. The right one is `output:hdmi-stereo-extra1`
+  DP-1 one has the higher priority (5900 vs 5700), so WirePlumber drifted back to it on its own; that
+  hurt because the KTC had **no speakers** (the Gigabyte does, so `check.sh`'s "no tiene altavoces"
+  warning is outdated, and `pro-audio`, seen 2027-01-01, exposes both monitors: #17). The chosen one is `output:hdmi-stereo-extra1`
   (`hdmi-output-1` = DP-2 = ASUS MG278). Pinned with a `device.profile.priority.rules` rule in
   `overlay/wireplumber/wireplumber.conf.d/`, **not** via the state file — WirePlumber ignores the
   stored profile precisely when the monitor isn't `available`, which is the case that breaks. Full
