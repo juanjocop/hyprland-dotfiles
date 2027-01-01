@@ -33,3 +33,45 @@ for _, clase in ipairs(UN_SOLO_PROCESO or { "app.zen_browser.zen", "org.gnome.Na
         if w.class == clase and abiertas(w.address) == 0 then aqui:set_enabled(false) end
     end)
 end
+
+-- Hyprland busca la marca en /proc/<pid>/environ, y Chromium (el navegador de Claude) borra el suyo al
+-- arrancar. Para esas ventanas se busca la terminal subiendo por los procesos padre: kitty mete cada
+-- shell en un scope que lleva su pid en el nombre.
+local function leer(ruta)
+    local f = io.open(ruta, "rb")
+    if not f then return "" end
+    local texto = f:read("a")
+    f:close()
+    return texto or ""
+end
+local function terminal_de(pid)
+    while pid and pid > 1 do
+        local kitty = leer("/proc/" .. pid .. "/cgroup"):match("/kitty%-(%d+)%-%d+%.scope")
+        if kitty then return tonumber(kitty) end
+        pid = tonumber(leer("/proc/" .. pid .. "/status"):match("PPid:%s*(%d+)"))
+    end
+end
+-- En window.open la nueva ya es la activa: la de antes hay que apuntarla en window.open_early.
+local previa
+hl.on("window.open_early", function() previa = hl.get_active_window() end)
+hl.on("window.open", function(w)
+    if leer("/proc/" .. w.pid .. "/environ"):find("HL_INITIAL_WORKSPACE_TOKEN=", 1, true) then return end
+    -- Si estás en otra ventana del mismo programa, la nueva (un diálogo, Ctrl+N) es cosa tuya.
+    if previa and previa.pid == w.pid then return end
+    local kitty = terminal_de(w.pid)
+    if not kitty then return end
+    for _, t in ipairs(hl.get_windows()) do
+        if t.pid == kitty then
+            if t.workspace.name == w.workspace.name then return end
+            local esta = "address:" .. w.address
+            -- El foco se vuelve a repartir justo después de este evento: sin esto te llevaría a la ventana.
+            hl.dispatch(hl.dsp.window.set_prop({ window = esta, prop = "no_focus", value = "1" }))
+            hl.dispatch(hl.dsp.window.move({ window = esta, workspace = t.workspace.name, follow = false }))
+            if previa then hl.dispatch(hl.dsp.focus({ window = "address:" .. previa.address })) end
+            hl.timer(function()
+                hl.dispatch(hl.dsp.window.set_prop({ window = esta, prop = "no_focus", value = "unset" }))
+            end, { timeout = 100, type = "oneshot" })
+            return
+        end
+    end
+end)

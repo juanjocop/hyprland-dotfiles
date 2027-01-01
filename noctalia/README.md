@@ -89,6 +89,8 @@ Suspender a mano sigue funcionando. Para saber si se suspendió o se omitió:
   (`hypr/mismo-escritorio.lua`). Solo cuenta en terminales abiertas con `SUPER+RETURN` después de activarlo.
   Zen y Nautilus usan un solo proceso: si ya están abiertos, sus ventanas nuevas salen donde estés,
   las pida quien las pida. Otra app así hay que añadirla a la lista de ese fichero.
+  Chromium (el navegador de Claude) borra su entorno al arrancar y Hyprland no ve la marca: a esas ventanas
+  se les busca la terminal por los procesos padre. Si el programa se queda sin su padre, sale donde estés.
 - **Las plantillas de color van apagadas a propósito.** kitty, gtk y btop son symlinks al árbol de
   ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
 - **La terminal tiene carpeta propia** (`KITTY_CONFIG_DIRECTORY` → `~/.config/hypr-noctalia/kitty`):
