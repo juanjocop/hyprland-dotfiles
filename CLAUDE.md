@@ -75,7 +75,7 @@ themes moves everything), `<variation>/style.css` (look), `<variation>/config.sh
   written against.
 - **Sobremesa (desktop)**, hostname `cachyos-equipaso` — **AMD Ryzen 7 9800X3D** (has an
   integrated Radeon iGPU, `amdgpu`) + **NVIDIA RTX 5070 Ti** (Blackwell, open kernel module
-  driver `610.x`). **DP-1 is a Gigabyte MO27Q2A (QD-OLED) since 2027-01-01**; it
+  driver `620.x`). **DP-1 is a Gigabyte MO27Q2A (QD-OLED) since 2027-01-01**; it
   replaced the KTC H27E6 (returned under warranty), and everything below about DP-1 misbehaving
   describes the KTC. The **monitors hang off the NVIDIA** (card1: DP-1 **280Hz, must be requested**: its EDID prefers 60Hz, and it needs DSC; OLED care and details in `00-contexto-y-hardware.md` — + DP-2); the AMD
   iGPU has nothing plugged in, so `amdgpu ... Cannot find any crtc or sizes` in the journal
@@ -143,6 +143,10 @@ themes moves everything), `<variation>/style.css` (look), `<variation>/config.sh
   `overlay/wireplumber/wireplumber.conf.d/`, **not** via the state file — WirePlumber ignores the
   stored profile precisely when the monitor isn't `available`, which is the case that breaks. Full
   write-up in `README.md`.
+
+  **The login screen (Plasma Login Manager, KWin) keeps its own monitor layout**: after changing a
+  monitor, sync it with `kcmshell6 kcm_plasmalogin` → "Apply Plasma Settings…", or it may flicker until
+  you click a field. Fingerprint and status in `00-contexto-y-hardware.md`.
 
 Common to both:
 

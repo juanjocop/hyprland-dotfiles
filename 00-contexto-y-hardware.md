@@ -32,6 +32,13 @@ QD-OLED brillante de 27", 2560x1440, 10 bits, VRR 48-280 Hz, HDR True Black 400 
 - **El brillo va por DDC** (`ddcutil --display 1 getvcp 10`). `brightnessctl` no ve ninguna pantalla en
   este equipo: su primer dispositivo es un LED de la tarjeta de red.
 - **Escritorio en SDR.** En Hyprland el HDR entra solo a pantalla completa (`render:cm_auto_hdr = 1`).
+- **El login tiene su propia disposición de pantallas** (Plasma Login Manager corre sobre KWin, con la
+  configuración en `/var/lib/plasmalogin/.config`, que solo lee root). Al cambiar de monitor hay que
+  copiarle la de Plasma: `kcmshell6 kcm_plasmalogin` → «Aplicar las preferencias de Plasma…». Sin eso,
+  desde que llegó la Gigabyte el login parpadeaba hasta pulsar en un campo. Huella:
+  `journalctl -b _UID=$(id -u plasmalogin) | grep -c 'Input method is trying'` da 1-2 en un arranque sano
+  y dio 639-1600 con el fallo. Causa probable, sin confirmar: pantallas solapadas, el ratón cae en las
+  dos ventanas y se quitan el foco. Arreglo pendiente de ver en un arranque: #18.
 
 Cuidado del OLED, lo que hace el equipo: la barra se esconde en la DP-1 y las pantallas se apagan a los
 5 min (Noctalia; en Plasma, `plasma/aplicar.sh`). ML4W solo tiene el modo, en `~/.config/hypr/monitors.lua`.
