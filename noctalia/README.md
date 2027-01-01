@@ -26,8 +26,10 @@ sudo install -Dm644 noctalia/sesion/hyprland-noctalia.desktop /usr/local/share/w
 
 `equipos/<hostname>/` (opcional) se despliega encima de lo común: `monitores-local.lua` con las pantallas y
 `30-equipo.toml` con lo de Noctalia, que se lee el último. El portátil no tiene carpeta: lo común ya
-lleva sus valores. En el sobremesa cambian las dos pantallas, las posiciones del bloqueo, la carpeta de
-vídeos y el cuidado del OLED (DP-1): barra que se esconde y pantallas apagadas a los 5 min.
+lleva sus valores. En el sobremesa cambian las dos pantallas y su reparto de escritorios (1-4 en la
+Gigabyte, 5-8 en la ASUS), las posiciones del bloqueo, la carpeta de vídeos y el cuidado del OLED (DP-1):
+barra que se esconde y pantallas apagadas a los 5 min. Tras tocar `monitores-local.lua` y desplegar hay
+que recargar con `SUPER+CTRL+R`: Hyprland no vigila ese fichero.
 
 ## Aspectos
 
@@ -67,6 +69,10 @@ líneas, instala reglas de polkit en `/etc` y no cambia de color según la canti
 
 - **Los Ajustes de Noctalia ganan al repo.** Se guardan en
   `~/.local/state/noctalia-juanjo/noctalia/settings.toml`. Si algo del repo no hace efecto, está ahí.
+- **Con dos pantallas, cada escritorio lleva la suya asignada** (`ESCRITORIOS`, en
+  `monitores-local.lua`). Sin eso, cada recarga de Hyprland (también la que lanza Noctalia al cambiar los
+  colores) se los lleva todos a la pantalla con el foco y la otra se queda con uno nuevo.
+  Parece cosa del apagado de pantallas, pero no lo es (reproducido el 2027-01-01, Hyprland 0.57.2).
 - **Las plantillas de color van apagadas a propósito.** kitty, gtk y btop son symlinks al árbol de
   ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
 - **La terminal tiene carpeta propia** (`KITTY_CONFIG_DIRECTORY` → `~/.config/hypr-noctalia/kitty`):

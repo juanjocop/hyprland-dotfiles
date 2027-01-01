@@ -14,7 +14,10 @@ hl.config({
     },
 })
 
--- Del 1 al 5 siempre a la vista en la barra, como en nuestra Waybar.
-for i = 1, 5 do
-    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+-- Escritorios siempre a la vista en la barra: del 1 al 5, o los que reparta ESCRITORIOS
+-- (monitores-local.lua). Con varias pantallas hay que decir de cuál es cada uno: si no, cada recarga
+-- se los lleva todos a la pantalla que tenga el foco.
+local pantalla = ESCRITORIOS or {}
+for i = 1, math.max(5, #pantalla) do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true, monitor = pantalla[i] })
 end

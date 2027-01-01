@@ -14,3 +14,7 @@ hl.monitor({
     cm = "srgb",
     vrr = 2,
 })
+
+-- Pantalla de cada escritorio (del 1 al 4 la Gigabyte, del 5 al 8 la ASUS); los usa comun.lua.
+-- Del 9 en adelante salen donde esté el foco.
+ESCRITORIOS = { "DP-1", "DP-1", "DP-1", "DP-1", "DP-2", "DP-2", "DP-2", "DP-2" }

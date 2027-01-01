@@ -243,6 +243,8 @@ primero que encuentra. `$BROWSER` lo pone uwsm al iniciar sesión (`env.d/*` va 
   (`~/.local/state/noctalia-juanjo/noctalia/settings.toml`) override the repo. Traps in
   `noctalia/README.md`. Per-machine values go in `noctalia/equipos/<hostname>/`.
   Since 2027-01-01 Noctalia is the session in daily use on the desktop; ML4W stays installed.
+  **Workspaces that swap screens are caused by a config reload, not by dpms**: persistent rules without a
+  `monitor` all move to the focused one. Each machine assigns them in `ESCRITORIOS` (`monitores-local.lua`).
 
 *(Resolved: the repo is public at `github.com/juanjocop/hyprland-dotfiles`, default branch
 `main`.)*
