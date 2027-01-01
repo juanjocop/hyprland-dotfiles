@@ -6,5 +6,7 @@ hl.on("hyprland.start", function()
         hl.exec_cmd("systemctl --user stop hyprsunset.service")
     end
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
-    hl.exec_cmd("noctalia")
+    -- Sin la marca de mismo-escritorio.lua: la heredaría todo lo que abras desde el lanzador, y acabaría
+    -- siempre en el escritorio de la primera ventana que abriste con él.
+    hl.exec_cmd("env -u HL_INITIAL_WORKSPACE_TOKEN noctalia")
 end)

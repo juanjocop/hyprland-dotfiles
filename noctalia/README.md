@@ -73,6 +73,10 @@ líneas, instala reglas de polkit en `/etc` y no cambia de color según la canti
   `monitores-local.lua`). Sin eso, cada recarga de Hyprland (también la que lanza Noctalia al cambiar los
   colores) se los lleva todos a la pantalla con el foco y la otra se queda con uno nuevo.
   Parece cosa del apagado de pantallas, pero no lo es (reproducido el 2027-01-01, Hyprland 0.57.2).
+- **Lo que lanza una terminal se abre en el escritorio de esa terminal**, sin quitar el foco
+  (`hypr/mismo-escritorio.lua`). Solo cuenta en terminales abiertas con `SUPER+RETURN` después de activarlo.
+  Zen y Nautilus usan un solo proceso: si ya están abiertos, sus ventanas nuevas salen donde estés,
+  las pida quien las pida. Otra app así hay que añadirla a la lista de ese fichero.
 - **Las plantillas de color van apagadas a propósito.** kitty, gtk y btop son symlinks al árbol de
   ML4W: activarlas cambiaría la otra sesión. Igual con `sync_color_scheme` (dconf es común).
 - **La terminal tiene carpeta propia** (`KITTY_CONFIG_DIRECTORY` → `~/.config/hypr-noctalia/kitty`):

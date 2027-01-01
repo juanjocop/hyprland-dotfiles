@@ -7,7 +7,6 @@ hl.config({
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
         force_default_wallpaper = 0,
-        initial_workspace_tracking = 1,
         on_focus_under_fullscreen = 1,
         -- Si el bloqueo de Noctalia muriera, deja que otro tome el relevo en vez de encerrarte.
         allow_session_lock_restore = true,
