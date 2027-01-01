@@ -536,8 +536,8 @@ este caso: deduplica dos encendidos seguidos, no un encendido sin apagado previo
 
 ### La pantalla que se encendía sola (el vigilante)
 
-> **La KTC ya no está** (12/2026, devuelta en garantía; llegará una Gigabyte). Todo lo que sigue sobre la
-> DP-1 la describe a ella. Con la pantalla nueva probada, revisar qué parte del rescate sobra (issue #12).
+> **La KTC ya no está** (12/2026, devuelta en garantía; ahora hay una Gigabyte MO27Q2A). Todo lo que sigue sobre la
+> DP-1 la describe a ella. Tras unos días con la nueva, revisar qué parte del rescate sobra (issue #12).
 
 `dpms disable` apaga las dos, pero **la DP-1 (KTC H27E6, la de 240 Hz) se volvía a encender sola a
 los ~8 s y se quedaba encendida toda la noche**. Es el **mismo tirón de enlace DisplayPort** de la
@@ -739,7 +739,7 @@ cada puerto vive en un **perfil distinto** — solo uno puede estar activo:
 
 | Perfil | Puerto | Monitor | Prioridad | ¿Altavoces? |
 |---|---|---|---|---|
-| `output:hdmi-stereo` | `hdmi-output-0` | DP-1 · KTC H27E6 | **5900** | **no** |
+| `output:hdmi-stereo` | `hdmi-output-0` | DP-1 · KTC H27E6 (la Gigabyte de ahora sí tiene) | **5900** | **no** |
 | `output:hdmi-stereo-extra1` | `hdmi-output-1` | DP-2 · ASUS MG278 | 5700 | sí |
 
 WirePlumber elige perfil en **tres pasos encadenados**, y se queda con el primero que resuelva:
@@ -889,6 +889,7 @@ overlay/                     ← fuente de verdad: solo lo que personalizamos
   xdg-desktop-portal/hyprland-portals.<llavero>.conf  portal Secret (cifrado de cookies)
   uwsm/env.d/50-navegador            $BROWSER = Zen
 noctalia/                    ← sesión de prueba Hyprland + Noctalia, independiente de ML4W
+plasma/aplicar.sh            ← ajustes de Plasma para el OLED del sobremesa (una vez, dentro de Plasma)
 baseline/                    ← copia "virgen" de la base de ML4W (para detectar deriva)
 aplicar.sh · check.sh · capturar-baseline.sh · llavero.sh
 .claude/skills/cerrar-sesion/ ← skill de Claude Code para cerrar una sesión de trabajo

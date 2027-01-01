@@ -75,9 +75,9 @@ themes moves everything), `<variation>/style.css` (look), `<variation>/config.sh
   written against.
 - **Sobremesa (desktop)**, hostname `cachyos-equipaso` — **AMD Ryzen 7 9800X3D** (has an
   integrated Radeon iGPU, `amdgpu`) + **NVIDIA RTX 5070 Ti** (Blackwell, open kernel module
-  driver `610.x`). **The KTC H27E6 on DP-1 is gone since 2026-12 (returned under warranty; a
-  Gigabyte will replace it)**: until then DP-2 is the only monitor, and everything below about DP-1
-  describes the KTC. The **monitors hang off the NVIDIA** (card1: DP-1 **300Hz on purpose** — the KTC panel shows horizontal stripes at lower refresh rates; mode lives in the non-overlay `monitors.lua`, see `00-contexto-y-hardware.md` — + DP-2); the AMD
+  driver `610.x`). **DP-1 is a Gigabyte MO27Q2A (QD-OLED) since 2027-01-01**; it
+  replaced the KTC H27E6 (returned under warranty), and everything below about DP-1 misbehaving
+  describes the KTC. The **monitors hang off the NVIDIA** (card1: DP-1 **280Hz, must be requested**: its EDID prefers 60Hz, and it needs DSC; OLED care and details in `00-contexto-y-hardware.md` — + DP-2); the AMD
   iGPU has nothing plugged in, so `amdgpu ... Cannot find any crtc or sizes` in the journal
   is **benign noise**. The **black screen after the monitors slept is three distinct failures with
   the same symptom** — don't conflate them; `coredumpctl list` separates the first from the other
@@ -237,6 +237,7 @@ primero que encuentra. `$BROWSER` lo pone uwsm al iniciar sesión (`env.d/*` va 
   `check.sh` warning about hyprsunset/hypridle there is expected. Noctalia's GUI settings
   (`~/.local/state/noctalia-juanjo/noctalia/settings.toml`) override the repo. Traps in
   `noctalia/README.md`. Per-machine values go in `noctalia/equipos/<hostname>/`.
+  Since 2027-01-01 Noctalia is the session in daily use on the desktop; ML4W stays installed.
 
 *(Resolved: the repo is public at `github.com/juanjocop/hyprland-dotfiles`, default branch
 `main`.)*

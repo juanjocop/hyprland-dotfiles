@@ -2,6 +2,21 @@
 [plugin_settings."noctalia/mpvpaper"]
 video_directory = "~/Vídeos/hidamari"
 
+# Cuidado del OLED (Gigabyte MO27Q2A, DP-1): que la barra no esté siempre en el mismo sitio.
+# Sale al llevar el ratón al borde de arriba, por encima de las ventanas: sin reserve_space = false
+# el hueco se queda reservado aunque esté escondida. En la ASUS (DP-2) sigue fija.
+[bar.default.monitor."DP-1"]
+auto_hide = true
+reserve_space = false
+
+# Pantallas apagadas a los 5 min, no a los 11. El bloqueo (10) y la suspensión (30) no cambian.
+[idle.behavior.screen-off]
+timeout = 300
+
+# brightnessctl no ve ninguna pantalla en este equipo, solo LED de red y teclado.
+[idle.behavior.atenuar]
+enabled = false
+
 # Bloqueo de 15-bloqueo.toml, recolocado para la ASUS (DP-2, 2560x1440).
 [lockscreen_widgets]
 widget_order = ["hora", "fecha", "lockscreen-login-box@DP-2"]

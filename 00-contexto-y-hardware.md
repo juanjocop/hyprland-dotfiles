@@ -17,17 +17,37 @@ directamente, que es la regla de oro del repo.
 | GPU NVIDIA | GTX 1060 Mobile (GP106M), **duerme en reposo** | **RTX 5070 Ti** (GB203), siempre `active` (mueve las pantallas) |
 | Dirección PCI de la NVIDIA | `0000:01:00.0` | `0000:01:00.0` (coincide, pero **no se asume**: se resuelve con `lspci`) |
 | Batería | sí | **no** — en `power_supply` solo `hidpp_battery_0` (ratón Logitech, `scope=Device`) |
-| Pantallas | `eDP-1` | Solo `DP-2` (ASUS MG278) 2560x1440@144 (x=0) desde 12/2026; en `DP-1` irá una Gigabyte |
+| Pantallas | `eDP-1` | `DP-2` (ASUS MG278) 2560x1440@144 (x=0) + `DP-1` (Gigabyte MO27Q2A, QD-OLED) 2560x1440@280 (x=2560) desde 01/2027 |
 | Hyprland | 0.55.4 | 0.56.0 |
 
-**La KTC H27E6 de la DP-1 se devolvió en garantía (12/2026).** Hasta entonces iba a 300 Hz a propósito,
-y `monitors.lua` aún lo pide: hay que cambiarlo al conectar la Gigabyte (#17). El porqué: el panel tiene un fallo: con un
-refresco más bajo salen rayas horizontales en el tercio inferior; a 300 Hz desaparecen. El modo está
-en `~/.config/hypr/monitors.lua`, que **no es del overlay** (lo genera nwg-displays y es de cada
-equipo): si nwg-displays lo vuelve a guardar, hay que comprobar que sigue en `2560x1440@300.0`. A
-300 Hz se supera lo que HBR3 lleva sin comprimir (probablemente va con DSC); si vuelven las caídas
-del enlace, sospechar del refresco, pero bajarlo trae de vuelta las rayas. El monitor anuncia
-también 320 Hz.
+### Gigabyte MO27Q2A (DP-1 del sobremesa, desde el 2027-01-01)
+
+QD-OLED brillante de 27", 2560x1440, 10 bits, VRR 48-280 Hz, HDR True Black 400 (250 nits en SDR,
+1000 de pico en HDR), altavoces de 2 × 5 W. Sustituye a la KTC H27E6, devuelta en garantía.
+
+- **Su modo preferido es 60 Hz.** Hay que pedir los 280 en cada sesión o se queda ahí. A 1440p solo
+  anuncia 280, 120 y 60.
+- **Necesita DSC:** 280 Hz a 10 bits son unos 39 Gbps y DP 1.4 lleva unos 26. No desactivarlo en su menú
+  (`System > Other Settings`).
+- **El brillo va por DDC** (`ddcutil --display 1 getvcp 10`). `brightnessctl` no ve ninguna pantalla en
+  este equipo: su primer dispositivo es un LED de la tarjeta de red.
+- **Escritorio en SDR.** En Hyprland el HDR entra solo a pantalla completa (`render:cm_auto_hdr = 1`).
+
+Cuidado del OLED, lo que hace el equipo: la barra se esconde en la DP-1 y las pantallas se apagan a los
+5 min (Noctalia; en Plasma, `plasma/aplicar.sh`). ML4W solo tiene el modo, en `~/.config/hypr/monitors.lua`.
+
+Lo que se ajusta en el menú del monitor (`OLED Care > Settings`): Pixel Shift, Static Control y Sub-Logo
+Dim activados; Pixel Clean tras más de 4 h de uso, como pide el
+[manual](https://download.gigabyte.com/FileList/Manual/GIGABYTE_MO27Q2A_MO27Q2AICE_UM_English_20250425.pdf) (p. 11).
+No dice si salta solo: se ve en `OLED Care > Status`. No cortarle la corriente al apagarlo.
+
+**Modo de imagen del monitor:** Standard para todo y sRGB para foto o diseño web. El ECO de fábrica es menos
+preciso. En HDR, el modo HDR a secas antes que Peak 1000
+([Tom's Hardware](https://www.tomshardware.com/monitors/gaming-monitors/gigabyte-mo27q2a-27-inch-qhd-280-hz-qd-oled-gaming-monitor-review/4),
+[TechPowerUp](https://www.techpowerup.com/review/gigabyte-mo27q2a/6.html)).
+
+**Modo nocturno:** no necesita nada especial para este panel, es solo temperatura de color. Noctalia pasa de
+6500 K a 4000 K de 21:00 a 7:00; Plasma, a 4500 K de 21:00 a 6:00 (4500 y 6:00 son los valores de serie).
 
 **La base de ML4W es idéntica en los dos** (comprobado con `diff` sobre los 5 ficheros que
 vigila `check.sh`): cero deriva, el overlay entra limpio en ambos.

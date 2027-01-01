@@ -26,7 +26,8 @@ sudo install -Dm644 noctalia/sesion/hyprland-noctalia.desktop /usr/local/share/w
 
 `equipos/<hostname>/` (opcional) se despliega encima de lo común: `monitores-local.lua` con las pantallas y
 `30-equipo.toml` con lo de Noctalia, que se lee el último. El portátil no tiene carpeta: lo común ya
-lleva sus valores. En el sobremesa cambian la ASUS (DP-2), las posiciones del bloqueo y la carpeta de vídeos.
+lleva sus valores. En el sobremesa cambian las dos pantallas, las posiciones del bloqueo, la carpeta de
+vídeos y el cuidado del OLED (DP-1): barra que se esconde y pantallas apagadas a los 5 min.
 
 ## Aspectos
 
@@ -78,7 +79,7 @@ líneas, instala reglas de polkit en `/etc` y no cambia de color según la canti
   su plugin fija `placement = "attached"` y no da opción de cambiarlo.
 - **La pantalla de bloqueo lleva las posiciones del portátil** (`shell/15-bloqueo.toml`, `eDP-1`).
   Las del sobremesa van en `equipos/`. Si sus cambios no hacen efecto, es que Noctalia guardó `lockscreen_widgets` en `settings.toml`:
-  hay que quitar esas tablas de ahí.
+  hay que quitar esas tablas de ahí **con Noctalia cerrado**: si está abierto, las vuelve a escribir.
 - **`probar.sh` se lleva el vídeo de fondo de la sesión real:** el plugin mpvpaper guarda su control
   en `~/.local/state/noctalia`, común a todas las instancias. Se recupera con
   `noctalia msg plugins disable noctalia/mpvpaper` y luego `enable`.
